@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Special Greeting 💐</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at center,
+    #5a001f 0%,
+    #2b0010 40%,
+    #140008 80%,
+    #000 100%);
+  font-family: 'Segoe UI', sans-serif;
+  color: #F5E6C8;
+  text-align: center;
+}
+
+/* Soft glow */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 200, 160, 0.18),
+    transparent 60%
+  );
+  animation: glow 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes glow {
+  0%,100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* INTRO */
+#intro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 2s ease;
+  z-index: 5;
+}
+
+#intro h1 {
+  margin-bottom: 12px;
+}
+
+button {
+  padding: 14px 36px;
+  font-size: 18px;
+  background: linear-gradient(45deg, #ffb36b, #e8c88a);
+  border: none;
+  border-radius: 40px;
+  color: #2b0010;
+  cursor: pointer;
+  transition: 0.4s;
+  box-shadow: 0 0 20px rgba(245,230,200,0.4);
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 40px rgba(245,230,200,0.7);
+}
+
+/* MAIN */
+#main {
+  opacity: 0;
+  transition: opacity 3s ease;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.rose {
+  width: 90vw;
+  max-width: 520px;
+  animation: fadeIn 3s ease forwards, heartbeat 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(245,230,200,0.5));
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.03); }
+}
+
+.message {
+  margin-top: 30px;
+  font-size: 18px;
+  max-width: 90vw;
+  line-height: 1.6;
+  color: #F5E6C8;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+}
+
+/* PETALS */
+.petal {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle at 30% 30%, #ffdfb0, #e8c88a);
+  border-radius: 60% 40% 60% 40%;
+  opacity: 0.8;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-50px) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  100% {
+    transform: translateY(110vh) rotate(720deg) scale(1.2);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop src="music.mp3"></audio>
+
+<!-- INTRO -->
+<div id="intro">
+  <h1>💐 A Special Greeting</h1>
+  <p>Would you like to open it?</p>
+  <br>
+  <button onclick="startEvent()">Open</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <img src="roses.png" class="rose" alt="Roses">
+  <div class="message">
+    For you, Tita and Pawe 💕<br>
+    Wishing you joy and happiness always.
+  </div>
+</div>
+
+<script>
+function startEvent() {
+
+  const music = document.getElementById("music");
+  if (music && music.src) {
+    music.play().catch(()=>{});
+  }
+
+  document.getElementById("intro").style.opacity = 0;
+
+  setTimeout(() => {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("main").style.opacity = 1;
+    createPetals();
+  }, 2000);
+}
+
+/* petals */
+function createPetals() {
+  setInterval(() => {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.style.left = Math.random() * window.innerWidth + "px";
+    petal.style.animationDuration = (8 + Math.random() * 6) + "s";
+    document.body.appendChild(petal);
+    setTimeout(() => petal.remove(), 14000);
+  }, 900);
+}
+</script>
+
+</body>
+</html>
